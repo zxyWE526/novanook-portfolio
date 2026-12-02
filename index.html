@@ -2,420 +2,49 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lnyeon · 个人作品集</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root{--deep-space:#0B1120;--starlight:#F8FAFC;--nova-teal:#2DD4BF;--amber:#F59E0B;--slate:#1E293B;--stardust:#94A3B8;--white:#ffffff;--dark-text:#111827;--font-display:'Space Grotesk','PingFang SC','Microsoft YaHei',sans-serif;--font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;--exam-bg:#0B1120;--exam-card:#111827;--exam-gold:#F59E0B;--exam-text:#F8FAFC;--exam-muted:#64748B}
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{font-family:var(--font-body);color:var(--dark-text);background:var(--white)}
-    .nav{position:fixed;top:0;left:0;width:100%;z-index:1000;height:64px;padding:0 2rem;display:flex;align-items:center;justify-content:center}
-    .nav-inner{width:100%;max-width:1100px;display:flex;align-items:center;justify-content:space-between}
-    .nav-logo{font-family:var(--font-display);font-size:1.2rem;font-weight:700;text-decoration:none;color:var(--dark-text)}
-    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;background-color:#f5f6fa;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Ctext x='90' y='90' text-anchor='middle' dominant-baseline='central' font-family='Space%20Grotesk,sans-serif' font-size='22' font-weight='700' fill='%23111827' opacity='0.055' transform='rotate(-25,90,90)'%3ELnyeon%3C/text%3E%3C/svg%3E");background-repeat:repeat;background-size:180px 180px;position:relative}
-    .hero-text{position:relative;width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;cursor:default}
-    .hero-text .text{display:block;font-family:var(--font-display);font-size:clamp(2.5rem,10vw,5.5rem);font-weight:600;line-height:1.2;letter-spacing:.02em;white-space:nowrap;user-select:none;padding:.6em 1.2em}
-    .hero-text .chinese{color:var(--dark-text)}
-    .spotlight{position:absolute;top:0;left:0;width:100%;height:100%;background:#0a0a0a;clip-path:circle(0px at 50% 50%);display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:clip-path;z-index:2;transition:clip-path .35s cubic-bezier(.4,0,.2,1)}
-    .spotlight .english{color:#fff;position:relative;z-index:1}
-    .spotlight::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ctext x='200' y='200' text-anchor='middle' dominant-baseline='central' font-family='Space%20Grotesk,sans-serif' font-size='44' font-weight='700' fill='%23ffffff' opacity='0.08' transform='rotate(-25,200,200)'%3ELnyeon%3C/text%3E%3C/svg%3E");background-repeat:repeat;background-size:400px 400px;pointer-events:none;z-index:0}
-    .scroll-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--nova-teal),#5EEAD4);z-index:9999;width:0%;transition:width .1s}
-    .cursor-glow{position:fixed;pointer-events:none;z-index:9998;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,0.08) 0%,transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
-    @media(max-width:480px){.hero-text .text{font-size:1.6rem;padding:.4em .6em}}
-
-    /* ===== 考研备考 - 全新设计 ===== */
-    .exam-section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5rem 1.5rem;position:relative;overflow:hidden}
-    .exam-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(245,158,11,0.04) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(45,212,191,0.03) 0%,transparent 50%);pointer-events:none}
-    .exam-container{width:100%;max-width:1100px;margin:0 auto;text-align:center;position:relative;z-index:1}
-    .section-title{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:600;margin-bottom:0.6rem;color:#F8FAFC;background:linear-gradient(135deg,#F8FAFC,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .section-subtitle{color:#64748B;font-size:1rem;margin-bottom:3rem;letter-spacing:.02em}
-    /* Countdown */
-    .countdown-wrap{display:flex;align-items:center;justify-content:center;gap:0.5rem;flex-wrap:wrap;perspective:1000px}
-    .cd-block{display:flex;flex-direction:column;align-items:center;min-width:80px}
-    .cd-num{font-family:var(--font-display);font-size:clamp(2.8rem,9vw,5.5rem);font-weight:700;line-height:1;background:rgba(255,255,255,0.03);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:0.25em 0.35em;min-width:1.6em;text-align:center;color:#F59E0B;text-shadow:0 0 30px rgba(245,158,11,0.12);position:relative;overflow:hidden}
-    .cd-num::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent)}
-    .cd-lbl{font-size:0.8rem;color:#64748B;margin-top:0.5rem;letter-spacing:.06em}
-    .cd-dot{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:#475569;padding-bottom:1.2rem}
-    .countdown-foot{color:#64748B;font-size:0.9rem;margin-top:1.8rem}
-    .countdown-foot span{color:#F59E0B;font-weight:500}
-    /* Subjects */
-    .subjects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;max-width:960px;margin:0 auto}
-    .sub-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:1.8rem 1rem;text-align:center;transition:transform 0.4s cubic-bezier(.34,1.56,.64,1),border-color 0.3s,box-shadow 0.4s;cursor:default;position:relative;overflow:hidden}
-    .sub-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 60px rgba(0,0,0,0.2)}
-    .sub-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0}
-    .sub-card:nth-child(1)::before{background:linear-gradient(90deg,#EF4444,#F97316)}
-    .sub-card:nth-child(2)::before{background:linear-gradient(90deg,#3B82F6,#2DD4BF)}
-    .sub-card:nth-child(3)::before{background:linear-gradient(90deg,#10B981,#34D399)}
-    .sub-card:nth-child(4)::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
-    .sub-icon{font-size:2rem;margin-bottom:0.5rem}
-    .sub-name{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#F8FAFC}
-    .sub-code{font-size:0.72rem;color:#F59E0B;margin:0.2rem 0 0.5rem}
-    .sub-meta{display:flex;justify-content:center;gap:0.4rem;flex-wrap:wrap}
-    .sub-meta span{font-size:0.75rem;background:rgba(255,255,255,0.05);padding:0.12rem 0.5rem;border-radius:100px;color:#94A3B8;border:1px solid rgba(255,255,255,0.04)}
-    .sub-408{text-align:left;padding:0.5rem 0.2rem 0;margin-top:0.5rem;border-top:1px solid rgba(255,255,255,0.05)}
-    .sub-408-item{display:flex;align-items:center;font-size:0.7rem;padding:0.18rem 0;color:#94A3B8;gap:0.3rem}
-    .sub-408-item .bar{flex:1;height:2px;background:rgba(255,255,255,0.05);border-radius:2px;margin:0 0.3rem;overflow:hidden}
-    .sub-408-item .bar-fill{height:100%;border-radius:2px}
-    .sub-408-item .pts{color:#F59E0B;font-weight:600;min-width:1.8em;text-align:right}
-    /* Plan - Phase Cards */
-    .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:960px;margin:0 auto}
-    .tl-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:1.8rem 1.2rem;text-align:left;transition:transform 0.4s cubic-bezier(.34,1.56,.64,1),border-color 0.3s;position:relative;overflow:hidden}
-    .tl-card:hover{transform:translateY(-6px)}
-    .tl-card:nth-child(1){border-color:rgba(59,130,246,0.12)}.tl-card:nth-child(1):hover{border-color:rgba(59,130,246,0.3)}
-    .tl-card:nth-child(2){border-color:rgba(245,158,11,0.12)}.tl-card:nth-child(2):hover{border-color:rgba(245,158,11,0.3)}
-    .tl-card:nth-child(3){border-color:rgba(239,68,68,0.12)}.tl-card:nth-child(3):hover{border-color:rgba(239,68,68,0.3)}
-    .tl-phase-num{font-family:var(--font-display);font-size:3rem;font-weight:700;opacity:0.05;position:absolute;top:0.2rem;right:0.8rem;line-height:1;color:#fff;pointer-events:none}
-    .tl-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:#F8FAFC;margin-bottom:0.25rem}
-    .tl-date{font-size:0.78rem;color:#F59E0B;margin-bottom:0.6rem}
-    .tl-task{font-size:0.8rem;color:#64748B;line-height:1.7;padding:0}
-    .tl-task li{list-style:none;position:relative;padding-left:0.7rem}
-    .tl-task li::before{content:'›';position:absolute;left:0;color:#F59E0B;font-weight:700}
-    .tl-highlight{font-size:0.78rem;color:#A78BFA;margin-top:0.5rem;padding:0.3rem 0.5rem;background:rgba(139,92,246,0.06);border-radius:8px;border:1px solid rgba(139,92,246,0.08)}
-    /* Quote */
-    .q-wrap{max-width:650px;margin:0 auto;padding:1rem}
-    .q-text{font-family:var(--font-display);font-size:clamp(1.3rem,3.5vw,2rem);font-weight:500;line-height:1.6;color:#F8FAFC;margin-bottom:0.8rem;min-height:3.2em}
-    .q-author{color:#F59E0B;font-size:0.95rem}
-    /* Resources - 408 Focused */
-    .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:960px;margin:0 auto}
-    .res-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:1.5rem 1.2rem;text-align:left;transition:transform 0.4s cubic-bezier(.34,1.56,.64,1),border-color 0.3s}
-    .res-card:hover{transform:translateY(-6px);border-color:rgba(139,92,246,0.25)!important}
-    .res-card:nth-child(1){border-color:rgba(16,185,129,0.12)}.res-card:nth-child(2){border-color:rgba(59,130,246,0.12)}.res-card:nth-child(3){border-color:rgba(245,158,11,0.12)}.res-card:nth-child(4){border-color:rgba(139,92,246,0.12)}.res-card:nth-child(5){border-color:rgba(239,68,68,0.12)}.res-card:nth-child(6){border-color:rgba(45,212,191,0.12)}
-    .res-icon{font-size:1.5rem;margin-bottom:0.4rem}
-    .res-card h3{font-family:var(--font-display);font-size:1rem;font-weight:600;color:#F8FAFC;margin-bottom:0.2rem}
-    .res-card p{font-size:0.78rem;color:#64748B;line-height:1.5;margin-bottom:0.3rem}
-    .res-tag{display:inline-block;font-size:0.6rem;padding:0.08rem 0.4rem;border-radius:100px;background:rgba(139,92,246,0.08);color:#A78BFA;border:1px solid rgba(139,92,246,0.08);margin-right:0.15rem;margin-top:0.15rem}
-    .res-tag.g{background:rgba(16,185,129,0.08);color:#34D399;border-color:rgba(16,185,129,0.08)}
-    .res-tag.b{background:rgba(59,130,246,0.08);color:#60A5FA;border-color:rgba(59,130,246,0.08)}
-    .res-tag.a{background:rgba(245,158,11,0.08);color:#FBBF24;border-color:rgba(245,158,11,0.08)}
-    /* Footer */
-    .exam-footer{background:#070B14;text-align:center;padding:2.5rem;border-top:1px solid rgba(255,255,255,0.03)}
-    .exam-footer p{color:#475569;font-size:0.82rem}
-    .exam-footer span{color:rgba(245,158,11,0.5)}
-    /* Hero divider */
-    .hero-divider{height:2px;background:linear-gradient(90deg,transparent,rgba(245,158,11,0.3),rgba(45,212,191,0.3),transparent);border:none;margin:0}
-    /* Nav refinement */
-    .nav{background:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,0.04)}
-    .nav-links{display:flex;gap:1.5rem;align-items:center}
-    .nav-item{font-size:0.82rem;text-decoration:none;color:#1e293b;opacity:0.75;transition:opacity 0.25s;font-weight:500;letter-spacing:.02em;white-space:nowrap}
-    .nav-item:hover{opacity:1}
-    .nav.scrolled{background:rgba(255,255,255,0.95)!important;border-bottom:1px solid rgba(0,0,0,0.08)!important}
-    .nav.scrolled .nav-item{color:#0f172a;opacity:0.85}
-    /* Responsive */
-    @media(max-width:768px){.subjects-grid{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:1fr;max-width:400px;margin:0 auto}.res-grid{grid-template-columns:repeat(2,1fr)}.cd-block{min-width:60px}.nav-links{gap:0.8rem}.nav-item{font-size:0.72rem}}
-    @media(max-width:480px){.subjects-grid{grid-template-columns:1fr;max-width:320px;margin:0 auto}.res-grid{grid-template-columns:1fr;max-width:360px;margin:0 auto}.tl{max-width:360px}.cd-block{min-width:50px}.cd-num{font-size:clamp(1.8rem,14vw,3rem)}}
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070605" />
+  <meta name="description" content="1000亿分之一 · 人类卡牌图鉴：从人类史上约 1000 亿个曾经活过的人里抽卡，收集属于你的那一个。" />
+  <title>1000亿分之一 · 人类卡牌图鉴</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237c2019'/%3E%3Crect x='7' y='7' width='50' height='50' rx='6' fill='none' stroke='%23efd27c' stroke-width='1.5'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f4e7c6' font-family='serif'%3E亿%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <nav class="nav"><div class="nav-inner"><a href="#" class="nav-logo">Lnyeon</a><div class="nav-links"><a href="#countdown" class="nav-item">倒计时</a><a href="#subjects" class="nav-item">科目</a><a href="#plan" class="nav-item">计划</a><a href="#resources" class="nav-item">资源</a><a href="/100b/" class="nav-item">抽卡</a></div></div></nav>
-  <section class="hero">
-    <div class="hero-text" id="heroText">
-      <h1 class="text chinese">你好，我是 Lnyeon</h1>
-      <div class="spotlight" id="spotlight">
-        <h1 class="text english">Hello, I'm Lnyeon</h1>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 考研备考 - 全新设计 ===== -->
-  <hr class="hero-divider">
-
-  <!-- 🎯 倒计时 -->
-  <section class="exam-section" id="countdown">
-    <div class="exam-container">
-      <h2 class="section-title">考研倒计时</h2>
-      <p class="section-subtitle">距离 2026 年全国硕士研究生招生考试</p>
-      <div class="countdown-wrap">
-        <div class="cd-block"><div class="cd-num" id="cd-days">00</div><div class="cd-lbl">天</div></div>
-        <div class="cd-dot">:</div>
-        <div class="cd-block"><div class="cd-num" id="cd-hours">00</div><div class="cd-lbl">时</div></div>
-        <div class="cd-dot">:</div>
-        <div class="cd-block"><div class="cd-num" id="cd-minutes">00</div><div class="cd-lbl">分</div></div>
-        <div class="cd-dot">:</div>
-        <div class="cd-block"><div class="cd-num" id="cd-seconds">00</div><div class="cd-lbl">秒</div></div>
-      </div>
-      <p class="countdown-foot">2026年12月19日 · <span>考研必胜</span></p>
-    </div>
-  </section>
-
-  <!-- 📚 科目 -->
-  <section class="exam-section" id="subjects">
-    <div class="exam-container">
-      <h2 class="section-title">考试科目</h2>
-      <p class="section-subtitle">全国硕士研究生招生统一考试 · 408计算机</p>
-      <div class="subjects-grid">
-        <div class="sub-card">
-          <div class="sub-icon">📖</div>
-          <div class="sub-name">思想政治理论</div>
-          <div class="sub-code">(101)</div>
-          <div class="sub-meta"><span>100分</span><span>3小时</span></div>
-        </div>
-        <div class="sub-card">
-          <div class="sub-icon">🌍</div>
-          <div class="sub-name">英语</div>
-          <div class="sub-code">(201)</div>
-          <div class="sub-meta"><span>100分</span><span>3小时</span></div>
-        </div>
-        <div class="sub-card">
-          <div class="sub-icon">🔢</div>
-          <div class="sub-name">数学</div>
-          <div class="sub-code">(301)</div>
-          <div class="sub-meta"><span>150分</span><span>3小时</span></div>
-        </div>
-        <div class="sub-card">
-          <div class="sub-icon">💻</div>
-          <div class="sub-name">408计算机</div>
-          <div class="sub-code">学科专业基础</div>
-          <div class="sub-meta"><span>150分</span><span>3小时</span></div>
-          <div class="sub-408">
-            <div class="sub-408-item"><span>数据结构</span><div class="bar"><div class="bar-fill" style="width:45%;background:#34D399"></div></div><span class="pts">45分</span></div>
-            <div class="sub-408-item"><span>组成原理</span><div class="bar"><div class="bar-fill" style="width:45%;background:#60A5FA"></div></div><span class="pts">45分</span></div>
-            <div class="sub-408-item"><span>操作系统</span><div class="bar"><div class="bar-fill" style="width:35%;background:#FBBF24"></div></div><span class="pts">35分</span></div>
-            <div class="sub-408-item"><span>计算机网络</span><div class="bar"><div class="bar-fill" style="width:25%;background:#F87171"></div></div><span class="pts">25分</span></div>
-          </div>
+  <div id="app" class="boot">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">亿</span>
+        <div>
+          <h1>1000亿分之一</h1>
+          <p>Human Archive · Card Collection</p>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="hud" id="hud"></div>
+    </header>
 
-  <!-- 📅 阶段计划 -->
-  <section class="exam-section" id="plan">
-    <div class="exam-container">
-      <h2 class="section-title">复习阶段</h2>
-      <p class="section-subtitle">三阶递进 · 408计算机专属规划</p>
-      <div class="tl">
-        <div class="tl-card">
-          <div class="tl-phase-num">01</div>
-          <h3>🌱 基础阶段</h3>
-          <div class="tl-date">3月 — 6月</div>
-          <ul class="tl-task">
-            <li>数学：高数一轮，教材+基础题</li>
-            <li>408：数据结构 + 组成原理 王道一轮</li>
-            <li>英语：单词打卡 + 长难句</li>
-          </ul>
-          <div class="tl-highlight">🎯 目标：搭建知识框架</div>
-        </div>
-        <div class="tl-card">
-          <div class="tl-phase-num">02</div>
-          <h3>🔥 强化阶段</h3>
-          <div class="tl-date">7月 — 9月</div>
-          <ul class="tl-task">
-            <li>数学：线代+概率二轮，660/880刷题</li>
-            <li>408：操作系统 + 网络 二轮强化</li>
-            <li>政治：开始听课 + 1000题</li>
-          </ul>
-          <div class="tl-highlight">🎯 目标：攻克重难点</div>
-        </div>
-        <div class="tl-card">
-          <div class="tl-phase-num">03</div>
-          <h3>⚡ 冲刺阶段</h3>
-          <div class="tl-date">10月 — 12月</div>
-          <ul class="tl-task">
-            <li>408历年真题 + 数学真题 限时模拟</li>
-            <li>政治：肖四肖八 + 大题背诵</li>
-            <li>英语：作文模板 + 全真模考</li>
-          </ul>
-          <div class="tl-highlight">🎯 目标：查漏补缺，调整状态</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <nav class="tabs">
+      <button data-view="gacha" class="active">抽卡</button>
+      <button data-view="dex">图鉴</button>
+      <button data-view="stats">数据</button>
+    </nav>
 
-  <!-- 💪 每日一句 -->
-  <section class="exam-section" id="quote">
-    <div class="exam-container">
-      <h2 class="section-title">每日一句</h2>
-      <div class="q-wrap">
-        <p class="q-text" id="qText">"坚持就是胜利"</p>
-        <p class="q-author" id="qAuthor">— 考研人</p>
-      </div>
-    </div>
-  </section>
+    <main>
+      <section id="view-gacha" class="view active"></section>
+      <section id="view-dex" class="view"></section>
+      <section id="view-stats" class="view"></section>
+    </main>
 
-  <!-- 📋 备考资源 -->
-  <section class="exam-section" id="resources">
-    <div class="exam-container">
-      <h2 class="section-title">408备考资源</h2>
-      <p class="section-subtitle">计算机考研精选资料 · 408专属</p>
-      <div class="res-grid">
-        <div class="res-card">
-          <div class="res-icon">📘</div>
-          <h3>数据结构</h3>
-          <p>王道考研系列 + 天勤高分笔记</p>
-          <div><span class="res-tag g">王道</span><span class="res-tag b">天勤</span></div>
-        </div>
-        <div class="res-card">
-          <div class="res-icon">💻</div>
-          <h3>计算机组成原理</h3>
-          <p>王道考研 + 袁春风 教材/习题</p>
-          <div><span class="res-tag g">王道</span><span class="res-tag b">袁春风</span></div>
-        </div>
-        <div class="res-card">
-          <div class="res-icon">⚙️</div>
-          <h3>操作系统</h3>
-          <p>王道考研 + 汤子瀛 教材精读</p>
-          <div><span class="res-tag g">王道</span><span class="res-tag a">汤子瀛</span></div>
-        </div>
-        <div class="res-card">
-          <div class="res-icon">🌐</div>
-          <h3>计算机网络</h3>
-          <p>王道考研 + 谢希仁 教材/配套题</p>
-          <div><span class="res-tag g">王道</span><span class="res-tag a">谢希仁</span></div>
-        </div>
-        <div class="res-card">
-          <div class="res-icon">📝</div>
-          <h3>408历年真题</h3>
-          <p>近15年408真题 + 王道真题解析</p>
-          <div><span class="res-tag">真题</span><span class="res-tag b">王道</span></div>
-        </div>
-        <div class="res-card">
-          <div class="res-icon">🧮</div>
-          <h3>刷题平台</h3>
-          <p>LeetCode · 牛客网 · 王道论坛</p>
-          <div><span class="res-tag b">LeetCode</span><span class="res-tag g">牛客</span><span class="res-tag a">王道</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <footer class="site-foot">
+      独立开发的致敬复刻作品 · 与原作者及 100bcards.com 无关<br />
+      史料属性为游戏化演绎 · 卡面与数据均为自建
+    </footer>
+  </div>
 
-  <!-- Footer -->
-  <footer class="exam-footer">
-    <p>© 2026 Lnyeon · <span>考研必胜</span> · 坚持到底</p>
-  </footer>
+  <div id="overlay" class="overlay hidden"></div>
+  <div id="modal" class="overlay hidden"></div>
+  <div id="toast" class="toast"></div>
 
-  <div class="scroll-bar" id="scrollBar"></div>
-  <div class="cursor-glow" id="cursorGlow"></div>
-  <script>
-    (function(){
-      var hero=document.querySelector('.hero'),ht=document.getElementById('heroText'),sl=document.getElementById('spotlight'),R=200;
-      function gp(e){var r=ht.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-      function mv(x,y,r){sl.style.clipPath='circle('+r+'px at '+x+'px '+y+'px)'}
-      hero.addEventListener('mouseenter',function(e){var p=gp(e);sl.style.transition='none';mv(p.x,p.y,0);void sl.offsetHeight;sl.style.transition='clip-path 0.3s cubic-bezier(0.34,1.56,0.64,1)';mv(p.x,p.y,R)});
-      hero.addEventListener('mousemove',function(e){var p=gp(e);sl.style.transition='none';mv(p.x,p.y,R);var cg=document.getElementById('cursorGlow');if(cg){cg.style.left=e.clientX+'px';cg.style.top=e.clientY+'px';cg.style.opacity='1'}});
-      hero.addEventListener('mouseleave',function(){sl.style.transition='clip-path 0.35s cubic-bezier(0.4,0,0.2,1)';sl.style.clipPath='circle(0px at 0px 0px)';var cg=document.getElementById('cursorGlow');if(cg)cg.style.opacity='0'});
-      window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight,b=document.getElementById('scrollBar');if(b)b.style.width=(window.scrollY/h*100)+'%'},{passive:true});
-    })();
-  </script>
-
-  <!-- GSAP CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-
-  <!-- 考研备考 Animations & Logic -->
-  <script>
-    (function(){
-      'use strict';
-      if(typeof gsap === 'undefined') return;
-
-      gsap.registerPlugin(ScrollTrigger);
-
-      /* ── GSAP Animations ── */
-
-      // 1. Countdown entrance
-      gsap.from('.cd-block', {
-        opacity:0,
-        y:40,
-        scale:0.8,
-        stagger:0.12,
-        duration:0.9,
-        ease:'back.out(1.7)',
-        scrollTrigger:{trigger:'#countdown',start:'top 70%',toggleActions:'play none none reverse'}
-      });
-
-      // 2. Subject cards stagger
-      gsap.from('.sub-card', {
-        opacity:0,
-        y:50,
-        stagger:0.15,
-        duration:0.8,
-        ease:'back.out(1.7)',
-        scrollTrigger:{trigger:'#subjects',start:'top 72%',toggleActions:'play none none reverse'}
-      });
-
-      // 3. Timeline phase cards stagger
-      gsap.from('.tl-card', {
-        opacity:0,
-        y:30,
-        stagger:0.15,
-        duration:0.8,
-        ease:'power3.out',
-        scrollTrigger:{trigger:'#plan',start:'top 72%',toggleActions:'play none none reverse'}
-      });
-
-      // 4. Resource cards stagger
-      gsap.from('.res-card', {
-        opacity:0,
-        y:40,
-        stagger:0.1,
-        duration:0.8,
-        ease:'power3.out',
-        scrollTrigger:{trigger:'#resources',start:'top 72%',toggleActions:'play none none reverse'}
-      });
-
-      // 6. Quote section heading
-      gsap.from('.q-wrap', {
-        opacity:0,
-        y:30,
-        duration:1,
-        ease:'power3.out',
-        scrollTrigger:{trigger:'#quote',start:'top 72%',toggleActions:'play none none reverse'}
-      });
-
-      /* ── Countdown Timer ── */
-      var TARGET = new Date('2026-12-19T08:30:00+08:00');
-      function updateCountdown(){
-        var now = new Date();
-        var diff = Math.max(0, TARGET - now);
-        var d = Math.floor(diff/86400000);
-        var h = Math.floor((diff%86400000)/3600000);
-        var m = Math.floor((diff%3600000)/60000);
-        var s = Math.floor((diff%60000)/1000);
-        var pad = function(n){return String(n).padStart(2,'0')};
-        var el = function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};
-        el('cd-days',pad(d));
-        el('cd-hours',pad(h));
-        el('cd-minutes',pad(m));
-        el('cd-seconds',pad(s));
-      }
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      /* ── Daily Quotes ── */
-      var QUOTES = [
-        {text:'坚持就是胜利',author:'考研人'},
-        {text:'不积跬步，无以至千里',author:'荀子'},
-        {text:'宝剑锋从磨砺出，梅花香自苦寒来',author:'古诗'},
-        {text:'天行健，君子以自强不息',author:'周易'},
-        {text:'书山有路勤为径，学海无涯苦作舟',author:'韩愈'},
-        {text:'功不唐捐，玉汝于成',author:'考研人'},
-        {text:'志之所趋，无远弗届',author:'格言联璧'},
-        {text:'千淘万漉虽辛苦，吹尽狂沙始到金',author:'刘禹锡'},
-        {text:'既然选择了远方，便只顾风雨兼程',author:'汪国真'},
-        {text:'乾坤未定，你我皆是黑马',author:'考研人'}
-      ];
-      var qIdx = 0;
-      var qText = document.getElementById('qText');
-      var qAuth = document.getElementById('qAuthor');
-      function showQuote(i){
-        if(!qText || !qAuth) return;
-        var q = QUOTES[i % QUOTES.length];
-        gsap.to(qText, {opacity:0,y:-8,duration:0.25,onComplete:function(){
-          qText.textContent = '“' + q.text + '”';
-          qAuth.textContent = '— ' + q.author;
-          gsap.to(qText, {opacity:1,y:0,duration:0.5,ease:'power2.out'});
-          gsap.fromTo(qAuth,{opacity:0},{opacity:1,duration:0.4,delay:0.15});
-        }});
-      }
-      if(QUOTES.length > 1) setInterval(function(){qIdx = (qIdx+1)%QUOTES.length;showQuote(qIdx);}, 5000);
-
-      /* ── Nav scroll effect ── */
-      window.addEventListener('scroll',function(){
-        var nav = document.querySelector('.nav');
-        if(nav) nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.5);
-      }, {passive:true});
-    })();
-  </script>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
 </body>
 </html>
